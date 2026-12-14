@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ombak &amp; Garam — Seafood Fine Dining Jakarta</title>
+  <meta name="description" content="Ombak & Garam: seafood fine dining di Jakarta. Tangkapan harian, tasting menu lima babak, dan ruang makan privat. Reservasi Selasa–Minggu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sea: #0b1d26;
+      --sea-2: #102a35;
+      --ink: #0b1d26;
+      --cream: #f2ead9;
+      --cream-2: #e9dfc9;
+      --gold: #c8a45d;
+      --foam: #7fa8a0;
+      --muted: #8b9a97;
+      --line: rgba(200, 164, 93, .3);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Jost", system-ui, sans-serif;
+      font-weight: 300;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .serif { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; line-height: 1.08; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+    section { scroll-margin-top: 90px; }
+    :focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+    ::selection { background: var(--gold); color: var(--sea); }
+
+    /* Navbar: hairline gold, letterspaced, details-based mobile menu */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 29, 38, .96); color: var(--cream);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 20px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      text-decoration: none; color: var(--cream);
+      font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.4rem; letter-spacing: .1em;
+    }
+    .brand svg { width: 30px; height: 30px; color: var(--gold); }
+    .brand small { display: block; font-family: "Jost", sans-serif; font-size: .52rem; letter-spacing: .42em; color: var(--gold); text-transform: uppercase; margin-top: 2px; font-weight: 400; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: var(--cream); text-decoration: none;
+      font-size: .66rem; letter-spacing: .28em; text-transform: uppercase; font-weight: 400;
+      position: relative; padding-bottom: 4px;
+    }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1px;
+      background: var(--gold); transition: width .3s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-reserve {
+      border: 1px solid var(--gold); color: var(--gold); text-decoration: none;
+      font-size: .62rem; letter-spacing: .24em; text-transform: uppercase;
+      padding: 10px 20px; transition: background .25s, color .25s;
+    }
+    .nav-reserve:hover { background: var(--gold); color: var(--sea); }
+    details.mobile-menu { display: none; position: relative; }
+    details.mobile-menu summary {
+      list-style: none; cursor: pointer; color: var(--gold);
+      font-size: .62rem; letter-spacing: .26em; text-transform: uppercase;
+      border: 1px solid var(--line); padding: 9px 14px;
+    }
+    details.mobile-menu summary::-webkit-details-marker { display: none; }
+    details.mobile-menu div {
+      position: absolute; right: 0; top: calc(100% + 10px); min-width: 200px;
+      background: var(--sea); border: 1px solid var(--line);
+      display: grid; padding: 6px 0;
+    }
+    details.mobile-menu a {
+      color: var(--cream); text-decoration: none; padding: 11px 18px;
+      font-size: .68rem; letter-spacing: .22em; text-transform: uppercase;
+    }
+    details.mobile-menu a:hover { color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      background: var(--sea); color: var(--cream);
+      padding: clamp(64px, 9vw, 112px) 0 0;
+      position: relative; overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: .64rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold);
+      margin-bottom: 26px;
+    }
+    .kicker::before { content: ""; width: 30px; height: 1px; background: var(--gold); }
+    .hero h1 { font-size: clamp(3rem, 6.4vw, 5.4rem); margin-bottom: 24px; }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero p { color: var(--muted); max-width: 46ch; font-size: 1.02rem; margin-bottom: 34px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--gold); color: var(--sea); text-decoration: none;
+      font-size: .66rem; letter-spacing: .24em; text-transform: uppercase; font-weight: 500;
+      padding: 14px 26px; transition: background .25s, transform .25s;
+    }
+    .btn-gold:hover { background: #d8b872; transform: translateY(-1px); }
+    .btn-line {
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 1px solid var(--line); color: var(--cream); text-decoration: none;
+      font-size: .66rem; letter-spacing: .24em; text-transform: uppercase;
+      padding: 13px 26px; transition: border-color .25s, color .25s;
+    }
+    .btn-line:hover { border-color: var(--gold); color: var(--gold); }
+
+    .fish-art { position: relative; display: grid; place-items: center; }
+    .fish-art svg.fish { width: min(100%, 320px); height: auto; color: var(--gold); }
+    .fish-art::before {
+      content: ""; position: absolute; width: 82%; aspect-ratio: 1; border-radius: 50%;
+      border: 1px solid var(--line);
+    }
+    .fish-art::after {
+      content: ""; position: absolute; width: 101%; aspect-ratio: 1; border-radius: 50%;
+      border: 1px solid rgba(200, 164, 93, .12);
+    }
+    .hero-meta {
+      display: flex; gap: 40px; flex-wrap: wrap;
+      border-top: 1px solid var(--line); margin-top: clamp(48px, 7vw, 80px);
+      padding: 22px 0;
+    }
+    .hero-meta div { font-size: .64rem; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
+    .hero-meta b { display: block; color: var(--cream); font-family: "Cormorant Garamond", serif; font-size: 1.3rem; letter-spacing: .04em; font-weight: 500; text-transform: none; margin-bottom: 2px; }
+
+    /* Intro line */
+    .intro { padding: clamp(56px, 7vw, 88px) 0; border-bottom: 1px solid rgba(11, 29, 38, .15); }
+    .intro-row { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; align-items: start; }
+    .intro-label { font-size: .64rem; letter-spacing: .3em; text-transform: uppercase; color: #7d6d4f; padding-top: 10px; }
+    .intro-text { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.3; }
+    .intro-text em { color: #8a6f3c; }
+
+    /* Tasting menu */
+    .section { padding: clamp(64px, 8vw, 100px) 0; }
+    .section-head { text-align: center; margin-bottom: 48px; }
+    .section-head .eyebrow { font-size: .62rem; letter-spacing: .32em; text-transform: uppercase; color: #8a6f3c; }
+    .section-head h2 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); margin: 12px 0 10px; }
+    .section-head h2 em { color: #8a6f3c; }
+    .section-head p { color: #6d6152; max-width: 50ch; margin: 0 auto; }
+    .dining { display: grid; grid-template-columns: 1.05fr .95fr; gap: 24px; align-items: stretch; }
+    .tasting {
+      background: var(--sea); color: var(--cream); padding: clamp(28px, 4vw, 44px);
+      position: relative; overflow: hidden;
+    }
+    .tasting::before {
+      content: "OG"; position: absolute; right: -18px; bottom: -46px;
+      font-family: "Cormorant Garamond", serif; font-size: 12rem; color: rgba(200, 164, 93, .07); line-height: 1;
+    }
+    .tasting h3 { font-size: 1.9rem; margin-bottom: 4px; }
+    .tasting .sub { font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; }
+    .course { display: flex; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(200, 164, 93, .18); align-items: baseline; }
+    .course .n { font-size: .66rem; letter-spacing: .18em; color: var(--gold); min-width: 22px; }
+    .course .d { flex: 1; }
+    .course .d b { font-family: "Cormorant Garamond", serif; font-size: 1.12rem; font-weight: 500; display: block; line-height: 1.25; }
+    .course .d span { font-size: .78rem; color: var(--muted); }
+    .tasting .price-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-top: 1px solid var(--gold); margin-top: 16px; padding-top: 14px;
+      font-size: .64rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
+    }
+    .tasting .price-row b { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; color: var(--cream); letter-spacing: .02em; }
+
+    .alacarte { border: 1px solid rgba(11, 29, 38, .18); padding: clamp(28px, 4vw, 44px); display: flex; flex-direction: column; }
+    .alacarte h3 { font-size: 1.9rem; margin-bottom: 4px; }
+    .alacarte .sub { font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: #8a6f3c; margin-bottom: 24px; }
+    .dish-row { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 11px 0; border-bottom: 1px dotted rgba(11, 29, 38, .25); }
+    .dish-row .nm { font-family: "Cormorant Garamond", serif; font-size: 1.18rem; line-height: 1.2; }
+    .dish-row .nm small { display: block; font-family: "Jost", sans-serif; font-size: .74rem; color: #6d6152; letter-spacing: .02em; }
+    .dish-row .pr { font-size: .8rem; letter-spacing: .08em; color: #6d6152; white-space: nowrap; }
+    .alacarte .footnote { margin-top: auto; padding-top: 20px; color: #6d6152; font-style: italic; font-family: "Cormorant Garamond", serif; font-size: .95rem; }
+
+    /* Chef / space strip */
+    .quote-band { background: var(--cream-2); border-top: 1px solid rgba(11, 29, 38, .12); border-bottom: 1px solid rgba(11, 29, 38, .12); }
+    .quote-band .wrap { padding: clamp(48px, 6vw, 72px) 28px; text-align: center; }
+    .quote-band blockquote { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: clamp(1.5rem, 3vw, 2.2rem); max-width: 760px; margin: 0 auto 20px; }
+    .quote-band cite { font-style: normal; font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; color: #7d6d4f; }
+
+    /* Reservation */
+    .reserve { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .reserve h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 12px; }
+    .reserve h2 em { color: #8a6f3c; }
+    .reserve p { color: #6d6152; max-width: 44ch; margin-bottom: 22px; }
+    .reserve-info { display: grid; gap: 14px; font-size: .9rem; }
+    .reserve-info div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; border-bottom: 1px solid rgba(11, 29, 38, .12); padding-bottom: 12px; }
+    .reserve-info span:first-child { font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: #7d6d4f; padding-top: 4px; }
+    .reserve-info a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--gold); }
+    form.res-form { border: 1px solid rgba(11, 29, 38, .18); padding: 28px; display: grid; gap: 16px; background: rgba(255, 255, 255, .3); }
+    .field { display: grid; gap: 6px; }
+    .field label { font-size: .6rem; letter-spacing: .24em; text-transform: uppercase; color: #7d6d4f; }
+    .field input, .field select {
+      font-family: "Jost", sans-serif; font-size: .9rem; padding: 10px 0;
+      background: transparent; border: 0; border-bottom: 1px solid rgba(11, 29, 38, .25);
+      color: var(--ink); border-radius: 0;
+    }
+    .field input:focus, .field select:focus { outline: none; border-bottom-color: #8a6f3c; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .res-form button {
+      font-family: "Jost", sans-serif; font-size: .66rem; letter-spacing: .26em; text-transform: uppercase;
+      background: var(--sea); color: var(--cream); border: 1px solid var(--sea);
+      padding: 14px; cursor: pointer; transition: background .25s, color .25s;
+    }
+    .res-form button:hover { background: #8a6f3c; border-color: #8a6f3c; }
+
+    /* Footer */
+    footer { background: var(--sea); color: var(--cream); padding: 56px 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 36px; margin-bottom: 40px; }
+    .footer-col h4 { font-family: "Cormorant Garamond", serif; font-size: 1.15rem; color: var(--gold); margin-bottom: 14px; font-weight: 500; letter-spacing: .04em; }
+    .footer-col p, .footer-col a { color: var(--muted); font-size: .82rem; text-decoration: none; display: block; margin-bottom: 6px; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-brand { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; letter-spacing: .08em; margin-bottom: 10px; }
+    .footer-brand small { display: block; font-family: "Jost", sans-serif; font-size: .5rem; letter-spacing: .4em; color: var(--gold); text-transform: uppercase; }
+    .newsletter { display: flex; border-bottom: 1px solid var(--line); }
+    .newsletter input { flex: 1; background: transparent; border: 0; color: var(--cream); padding: 8px 0; font-family: "Jost", sans-serif; font-size: .82rem; }
+    .newsletter input::placeholder { color: var(--muted); }
+    .newsletter input:focus { outline: none; }
+    .newsletter button { background: none; border: 0; color: var(--gold); cursor: pointer; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; }
+    .footer-bottom {
+      border-top: 1px solid var(--line); padding-top: 18px;
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .fish-art { display: none; }
+      .intro-row, .dining, .reserve { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      .nav-links, .nav-reserve { display: none; }
+      details.mobile-menu { display: block; }
+      .hero-meta { gap: 24px; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#atas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 12c4-5 9-6 13-4 2 .9 3.5 2.5 5 4-1.5 1.5-3 3.1-5 4-4 2-9 1-13-4Z"/>
+        <path d="M8 9.5c0 1.7 0 3.3 0 5"/>
+        <circle cx="16" cy="11" r=".8" fill="currentColor" stroke="none"/>
+      </svg>
+      <span>Ombak &amp; Garam<small>Seafood &amp; Fire</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#cerita">Cerita</a></li>
+      <li><a href="#reservasi">Reservasi</a></li>
+    </ul>
+    <a class="nav-reserve" href="#reservasi">Reservasi</a>
+    <details class="mobile-menu">
+      <summary>Menu</summary>
+      <div>
+        <a href="#menu">Menu</a>
+        <a href="#cerita">Cerita</a>
+        <a href="#reservasi">Reservasi</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="atas">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="kicker">Jakarta · Seafood Fine Dining</span>
+          <h1>Dari laut, <em>dengan hormat.</em></h1>
+          <p>Tangkapan harian dari nelayan pesisir, dimasak sederhana agar rasanya bicara sendiri. Ruang makan hangat, cahaya rendah, dan sepuluh meja saja.</p>
+          <div class="hero-actions">
+            <a class="btn-gold" href="#reservasi">Reservasi Meja</a>
+            <a class="btn-line" href="#menu">Lihat Menu</a>
+          </div>
+        </div>
+        <div class="fish-art" aria-hidden="true">
+          <svg class="fish" viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 60c26-30 62-38 92-26 12 5 22 13 32 22 9 8 18 14 30 18-12 4-21 10-30 18-10 9-20 17-32 22-30 12-66 4-92-26"/>
+            <path d="M18 60c8-5 12-14 12-24 6 8 10 14 10 20M18 60c8 5 12 14 12 24 6-8 10-14 10-20"/>
+            <path d="M96 40c-2 13-2 27 0 40"/>
+            <circle cx="128" cy="54" r="2.4" fill="currentColor" stroke="none"/>
+            <path d="M60 78c8 4 16 6 24 6M60 42c8-4 16-6 24-6"/>
+          </svg>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div><b>Selasa–Minggu</b>18.00–23.00</div>
+        <div><b>10 meja</b>Reservasi disarankan</div>
+        <div><b>Jl. Senopati 45</b>Jakarta Selatan</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro">
+    <div class="wrap intro-row">
+      <span class="intro-label">Filosofi dapur</span>
+      <p class="intro-text">Kami tidak menutupi ikan dengan saus. Kami hanya memberi <em>garam, api, dan waktu</em> yang tepat.</p>
+    </div>
+  </section>
+
+  <section id="menu" class="wrap section">
+    <div class="section-head">
+      <span class="eyebrow">Menu musim ini</span>
+      <h2>Dua cara menikmati <em>laut.</em></h2>
+      <p>Menu berganti mengikuti tangkapan. Semua harga sudah termasuk pajak dan service.</p>
+    </div>
+    <div class="dining">
+      <article class="tasting">
+        <h3>Tasting Menu</h3>
+        <div class="sub">Lima babak · chef's choice</div>
+        <div class="course"><span class="n">I</span><div class="d"><b>Kerang Hokkaido</b><span>Kukus, jeruk nipis, minyak daun jeruk.</span></div></div>
+        <div class="course"><span class="n">II</span><div class="d"><b>Udang Galah Bakar</b><span>Arang kelapa, sambal matah lembut.</span></div></div>
+        <div class="course"><span class="n">III</span><div class="d"><b>Sup Ikan Kerapu</b><span>Kaldu bening, jahe, daun bawang.</span></div></div>
+        <div class="course"><span class="n">IV</span><div class="d"><b>Kakap Merah</b><span>Panggang butter, kembang kol, caper.</span></div></div>
+        <div class="course"><span class="n">V</span><div class="d"><b>Es Kelapa Muda</b><span>Gula aren, pandan, jeruk.</span></div></div>
+        <div class="price-row"><span>Per orang · 5 babak</span><b>Rp 850.000</b></div>
+      </article>
+      <article class="alacarte">
+        <h3>À la Carte</h3>
+        <div class="sub">Sepanjang malam</div>
+        <div class="dish-row"><span class="nm">Tiram Segar<small>Perlus, jeruk, taburan lada laut</small></span><span class="pr">Rp 120.000</span></div>
+        <div class="dish-row"><span class="nm">Ceviche Kakap<small>Leche de tigre, mangga muda</small></span><span class="pr">Rp 165.000</span></div>
+        <div class="dish-row"><span class="nm">Cumi Bakar Kecap<small>Kecap manis, cabai, kemangi</small></span><span class="pr">Rp 145.000</span></div>
+        <div class="dish-row"><span class="nm">Kerapu Panggang<small>Butter lemon, asparagus</small></span><span class="pr">Rp 320.000</span></div>
+        <div class="dish-row"><span class="nm">Nasi Daun Jeruk<small>Sampingan, per porsi</small></span><span class="pr">Rp 35.000</span></div>
+        <p class="footnote">Alergi? Sampaikan saat reservasi, dapur kami menyesuaikan.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="cerita" class="quote-band">
+    <div class="wrap">
+      <blockquote>“Ikan yang baik tidak butuh banyak bumbu. Ia hanya butuh dimasak oleh orang yang menghormatinya.”</blockquote>
+      <cite>Chef Nadia Prameswari · Head Chef</cite>
+    </div>
+  </section>
+
+  <section id="reservasi" class="wrap section">
+    <div class="reserve">
+      <div>
+        <h2>Ambil satu dari <em>sepuluh meja.</em></h2>
+        <p>Reservasi dibuka 14 hari ke depan. Kami menghubungi kembali dalam 1×24 jam untuk konfirmasi.</p>
+        <div class="reserve-info">
+          <div><span>Alamat</span><span>Jl. Senopati No. 45, Jakarta Selatan</span></div>
+          <div><span>Telepon</span><span><a href="tel:+6281234567890">(+62) 812-3456-7890</a></span></div>
+          <div><span>Jam</span><span>Selasa–Minggu · 18.00–23.00 · Senin tutup</span></div>
+          <div><span>Dress</span><span>Smart casual, tanpa sandal</span></div>
+        </div>
+      </div>
+      <form class="res-form" action="#reservasi" method="get" onsubmit="event.preventDefault(); this.querySelector('button').textContent = 'Terkirim — kami hubungi kamu';">
+        <div class="field-row">
+          <div class="field"><label for="nama">Nama</label><input id="nama" name="nama" type="text" placeholder="Nama lengkap" required></div>
+          <div class="field"><label for="tanggal">Tanggal</label><input id="tanggal" name="tanggal" type="date" required></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="jam">Jam</label>
+            <select id="jam" name="jam">
+              <option>18.00</option><option>19.00</option><option>20.00</option><option>21.00</option>
+            </select>
+          </div>
+          <div class="field"><label for="orang">Jumlah orang</label>
+            <select id="orang" name="orang">
+              <option>2 orang</option><option>3 orang</option><option>4 orang</option><option>5+ orang</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="telepon">Telepon / WhatsApp</label><input id="telepon" name="telepon" type="tel" placeholder="+62 ..." required></div>
+        <button type="submit">Kirim Permintaan</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">Ombak &amp; Garam<small>Seafood &amp; Fire</small></div>
+          <p>Jl. Senopati No. 45<br>Jakarta Selatan 12110</p>
+          <p>Selasa–Minggu · 18.00–23.00</p>
+        </div>
+        <div class="footer-col">
+          <h4>Jelajah</h4>
+          <a href="#menu">Menu</a>
+          <a href="#cerita">Cerita</a>
+          <a href="#reservasi">Reservasi</a>
+        </div>
+        <div class="footer-col">
+          <h4>Kontak</h4>
+          <a href="tel:+6281234567890">(+62) 812-3456-7890</a>
+          <a href="mailto:halo@ombakgaram.id">halo@ombakgaram.id</a>
+          <a href="https://instagram.com">Instagram</a>
+        </div>
+        <div class="footer-col">
+          <h4>Surat dari dapur</h4>
+          <p>Menu musim baru &amp; acara privat, sebulan sekali.</p>
+          <div class="newsletter">
+            <input type="email" placeholder="Email kamu" aria-label="Email untuk newsletter">
+            <button type="button">Kirim</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Ombak &amp; Garam</span>
+        <span>Jakarta, Indonesia</span>
+        <a href="#atas" style="color: inherit; text-decoration: none;">Kembali ke atas</a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+</body>
+</html>
